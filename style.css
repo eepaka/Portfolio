@@ -63,6 +63,10 @@ a:hover {
   font-size: large;
 }
 
+.kuvituskuva {
+  max-width: 100%;
+}
+
 .leipä {
   text-shadow: 1px 1px 2px #ffffff;
 }
@@ -74,5 +78,3 @@ a:hover {
 figure img {
   max-height: 750px;
 }
-
-
