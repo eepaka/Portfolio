@@ -293,6 +293,78 @@ body {
 }
 
 /* Responsive Design */
+/* Burger Menu Button */
+.menu-toggle {
+  display: none;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  background-color: #0ba4b8;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  z-index: 1001;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(10px, 10px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+.menu-toggle:hover {
+  background-color: #088a9e;
+}
+
+@media (max-width: 1800px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  #profile-sidebar {
+    position: fixed;
+    right: -320px;
+    top: 0;
+    width: 300px;
+    height: 100vh;
+    overflow-y: auto;
+    background-color: rgba(255, 255, 255, 0.98);
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+    border-radius: 0;
+    z-index: 1000;
+    transition: right 0.3s ease;
+  }
+
+  #profile-sidebar.active {
+    right: 0;
+  }
+
+  #profile-card {
+    padding: 30px 20px 20px 20px;
+  }
+}
+
 @media (max-width: 768px) {
   .hero-content h1 {
     font-size: 2.5em;

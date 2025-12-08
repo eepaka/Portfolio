@@ -9,12 +9,19 @@
   </head>
 
   <body>
+    <!-- Burger Menu Button -->
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
     <main class="main-content">
       <!-- Hero Section -->
       <section class="hero">
         <div class="hero-content">
           <h1>Hei Maailma</h1>
-          <p class="hero-subtitle">Tervetuloa portfoliossani</p>
+          <p class="hero-subtitle">Tervetuloa portfoliooni</p>
         </div>
       </section>
 
@@ -41,7 +48,7 @@
             />
           </div>
           <div class="featured-content">
-            <h2>Retkellä Belgiassa</h2>
+            <h2>Projektini</h2>
             <p class="featured-text">
               Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati dicta
               quae dolor rem quibusdam optio pariatur ipsum nihil nostrum laborum
@@ -82,5 +89,24 @@
         </div>
       </div>
     </aside>
+
+    <script>
+      // Burger menu toggle
+      const menuToggle = document.getElementById('menu-toggle');
+      const profileSidebar = document.getElementById('profile-sidebar');
+      
+      menuToggle.addEventListener('click', function() {
+        profileSidebar.classList.toggle('active');
+        this.classList.toggle('active');
+      });
+
+      // Close sidebar when clicking outside
+      document.addEventListener('click', function(event) {
+        if (!profileSidebar.contains(event.target) && !menuToggle.contains(event.target)) {
+          profileSidebar.classList.remove('active');
+          menuToggle.classList.remove('active');
+        }
+      });
+    </script>
   </body>
 </html>
