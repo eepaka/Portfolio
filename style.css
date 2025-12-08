@@ -369,20 +369,19 @@ body {
   .hero-content h1 {
     font-size: 2.5em;
   }
-  
+
   .hero-subtitle {
     font-size: 1.2em;
   }
-  
+
   .featured-container {
     grid-template-columns: 1fr;
     gap: 20px;
   }
-  
+
   .about-container h2,
   .featured-content h2,
   .content-container h2 {
     font-size: 1.5em;
   }
 }
-
