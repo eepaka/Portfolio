@@ -9,6 +9,13 @@
   </head>
 
   <body>
+    <!-- Burger Menu Button -->
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
     <main class="main-content">
       <!-- Hero Section -->
       <section class="hero">
@@ -25,8 +32,9 @@
           <p class="about-text">
             Lorem ipsum dolor sit amet consectetur adipisicing elit. Laudantium
             suscipit distinctio doloremque ducimus nesciunt numquam accusantium
-            fugit, nam, nostrum quae ullam qui quia magni perferendis a cupiditate
-            vero blanditiis consequatur consectetur. Nesciunt, veniam?
+            fugit, nam, nostrum quae ullam qui quia magni perferendis a
+            cupiditate vero blanditiis consequatur consectetur. Nesciunt,
+            veniam?
           </p>
         </div>
       </section>
@@ -41,12 +49,12 @@
             />
           </div>
           <div class="featured-content">
-            <h2>Retkellä Belgiassa</h2>
+            <h2>Projektini</h2>
             <p class="featured-text">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati dicta
-              quae dolor rem quibusdam optio pariatur ipsum nihil nostrum laborum
-              dolorum quod iure voluptates ex necessitatibus facere, asperiores sunt
-              ducimus aliquam consectetur.
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati
+              dicta quae dolor rem quibusdam optio pariatur ipsum nihil nostrum
+              laborum dolorum quod iure voluptates ex necessitatibus facere,
+              asperiores sunt ducimus aliquam consectetur.
             </p>
             <a href="#" class="btn btn-primary">Näytä Projektit</a>
           </div>
@@ -58,12 +66,12 @@
         <div class="content-container">
           <h2>Mitä Teen</h2>
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nemo non ipsa,
-            consequuntur, itaque corrupti eius nisi sed aut, ullam modi odio enim?
-            Omnis pariatur culpa eum labore iure inventore repudiandae sapiente
-            officia cumque saepe velit quia perferendis iste sed maiores, a
-            blanditiis minus quidem necessitatibus aperiam delectus cupiditate
-            mollitia!
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nemo non
+            ipsa, consequuntur, itaque corrupti eius nisi sed aut, ullam modi
+            odio enim? Omnis pariatur culpa eum labore iure inventore
+            repudiandae sapiente officia cumque saepe velit quia perferendis
+            iste sed maiores, a blanditiis minus quidem necessitatibus aperiam
+            delectus cupiditate mollitia!
           </p>
         </div>
       </section>
@@ -71,7 +79,11 @@
       <!-- Sidebar -->
     <aside id="profile-sidebar">
       <div id="profile-card">
-        <img src="kuvat/selfie.png" alt="Profile Picture" class="profile-image">
+        <img
+          src="kuvat/selfie.png"
+          alt="Profile Picture"
+          class="profile-image"
+        />
         <h2>Eero Pakarinen</h2>
         <p class="profile-title">Developer</p>
         <p class="profile-bio">Welcome to my portfolio</p>
@@ -82,5 +94,27 @@
         </div>
       </div>
     </aside>
+
+    <script>
+      // Burger menu toggle
+      const menuToggle = document.getElementById("menu-toggle");
+      const profileSidebar = document.getElementById("profile-sidebar");
+
+      menuToggle.addEventListener("click", function () {
+        profileSidebar.classList.toggle("active");
+        this.classList.toggle("active");
+      });
+
+      // Close sidebar when clicking outside
+      document.addEventListener("click", function (event) {
+        if (
+          !profileSidebar.contains(event.target) &&
+          !menuToggle.contains(event.target)
+        ) {
+          profileSidebar.classList.remove("active");
+          menuToggle.classList.remove("active");
+        }
+      });
+    </script>
   </body>
 </html>
